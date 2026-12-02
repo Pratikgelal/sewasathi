@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "573671570350",
+    "project_id": "sewasathi-eaf7f",
+    "storage_bucket": "sewasathi-eaf7f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:573671570350:android:4a1121fc486d01f315e63f",
+        "android_client_info": {
+          "package_name": "com.sewasathi.sewasathi"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "573671570350-stbi3ng7gq99nul7scat3rv7m5p9f3l0.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAPPFsfQFarRBC7dn3farAp7Qq3Q_jq5H4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "573671570350-stbi3ng7gq99nul7scat3rv7m5p9f3l0.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "573671570350-7e0vov2brof8nm0knegj31a940l56gqk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.sewasathi.sewasathi"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
