@@ -30,6 +30,7 @@ class ApplicationItem {
     this.draftFormName,
     this.draftFormStatus = 'none',
     this.draftFormRemark = '',
+    this.draftFormUpdatedAt,
     this.kycSnapshot = const {},
     this.createdAt,
     this.submittedAt,
@@ -69,6 +70,7 @@ class ApplicationItem {
   final String? draftFormName;
   final String draftFormStatus;
   final String draftFormRemark;
+  final DateTime? draftFormUpdatedAt;
 
   /// Copy of the customer's verified KYC at the time of applying, so
   /// staff can prepare the form without access to the KYC record.
@@ -79,7 +81,16 @@ class ApplicationItem {
 
   int get totalFee => governmentFee + serviceFee + additionalCharges;
 
-  bool get hasDraftForm => (draftFormPath ?? '').isNotEmpty;
+  bool get hasDraftForm =>
+      (draftFormPath ?? '').isNotEmpty || preparedForm.isNotEmpty;
+
+  bool get isDraftAwaitingConfirmation =>
+      draftFormStatus == 'awaiting_confirmation';
+
+  bool get isDraftConfirmed => draftFormStatus == 'confirmed';
+
+  bool get isDraftCorrectionRequested =>
+      draftFormStatus == 'correction_requested';
 
   /// Index 0..4 of the current tracker stage, or -1 for a draft.
   int get stageIndex {
