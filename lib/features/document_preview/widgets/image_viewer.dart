@@ -25,7 +25,7 @@ class _ImageViewerState extends State<ImageViewer> {
 
   void _zoom(double factor) {
     final matrix = _controller.value.clone();
-    matrix.scale(factor, factor, 1.0);
+    matrix.scaleByDouble(factor, factor, 1.0, 1.0);
     _controller.value = matrix;
   }
 
