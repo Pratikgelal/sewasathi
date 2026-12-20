@@ -33,4 +33,13 @@ class CompletionCard extends ConsumerStatefulWidget {
 class _CompletionCardState extends ConsumerState<CompletionCard> {
   bool _busy = false;
 
+  void _snack(String message, {bool error = true}) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: error ? AppColors.error : AppColors.success,
+      ),
+    );
+  }
+
 }
