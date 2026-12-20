@@ -129,4 +129,29 @@ class _CompletionCardState extends ConsumerState<CompletionCard> {
       if (mounted) setState(() => _busy = false);
     }
   }
-}
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.application.status != ApplicationStatus.approved) {
+      return const SizedBox.shrink();
+    }
+
+    return SectionCard(
+      title: 'Complete the request',
+      children: [
+        Text(
+          'Upload the final government certificate or confirmation slip '
+          '(PDF, JPG or PNG, up to 5 MB). The application is marked Completed.',
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+        const SizedBox(height: 16),
+        CustomButton(
+          label: 'Upload and mark Completed',
+          icon: Icons.task_alt,
+          isLoading: _busy,
+          onPressed: _complete,
+        ),
+      ],
+    );
+  }
+}
