@@ -42,4 +42,40 @@ class _CompletionCardState extends ConsumerState<CompletionCard> {
     );
   }
 
+  Future<void> _complete() async {
+    final uploads = ref.read(uploadServiceProvider);
+    final app = widget.application;
+
+    final file = await uploads.pick();
+    if (file == null) return;
+    final check = await FileValidator.validate(file);
+    if (!mounted) return;
+    if (!check.isValid) {
+      _snack(check.error ?? FileValidator.unsupportedMessage);
+      return;
+    }
+
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Upload and mark Completed?'),
+        content: Text(
+          '"${file.name}" will be given to the customer, and the application '
+          'will be marked Completed.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Confirm'),
+          ),
+        ],
+      ),
+    );
+    if (confirm != true) return;
+
+  }
 }
