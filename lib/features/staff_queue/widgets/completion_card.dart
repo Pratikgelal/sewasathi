@@ -77,5 +77,56 @@ class _CompletionCardState extends ConsumerState<CompletionCard> {
     );
     if (confirm != true) return;
 
+    final path =
+        'applications/${app.applicationId}/forms/'
+        'final_${DateTime.now().millisecondsSinceEpoch}.${file.extension}';
+
+    setState(() => _busy = true);
+    try {
+      await uploads.upload(
+        storagePath: path,
+        file: file,
+        contentType: check.contentType!,
+      );
+      await ref
+          .read(applicationServiceProvider)
+          .updateStatus(
+            applicationId: app.applicationId,
+            staffId: widget.staffId,
+            next: ApplicationStatus.completed,
+            extra: {'finalDocumentPath': path, 'finalDocumentName': file.name},
+          );
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'application_completed',
+            details: '${app.serviceName} completed with final document.',
+            applicationId: app.applicationId,
+          );
+      await ref
+          .read(notificationServiceProvider)
+          .send(
+            userId: app.customerId,
+            title: 'Your document is ready',
+            body:
+                '${app.serviceName} is completed. Open the application to '
+                'see your finished document.',
+            applicationId: app.applicationId,
+          );
+      if (mounted) {
+        _snack(
+          'Completed. The customer can open the document.',
+          error: false,
+        );
+      }
+    } on ApplicationFailure catch (e) {
+      await uploads.delete(path);
+      if (mounted) _snack(e.message);
+    } catch (_) {
+      await uploads.delete(path);
+      if (mounted) _snack('Could not complete. Please try again.');
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
   }
 }
