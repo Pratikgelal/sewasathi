@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../messaging/screens/message_thread_screen.dart';
+import '../../notifications/providers/notification_providers.dart';
+
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
@@ -17,7 +21,10 @@ import '../models/application_status.dart';
 import '../providers/application_providers.dart';
 import '../widgets/application_summary_cards.dart';
 import '../widgets/draft_form_card.dart';
+import '../widgets/final_document_card.dart';
 import '../widgets/progress_tracker.dart';
+import '../../payment/widgets/payment_card.dart';
+import '../../feedback/widgets/feedback_card.dart';
 
 /// Customer view of one application: progress tracker, alerts for rejected
 /// documents, re-upload, draft form confirmation, details.
@@ -43,6 +50,22 @@ class _ApplicationTrackingScreenState
       await ref
           .read(applicationServiceProvider)
           .sendBackForReview(widget.applicationId);
+      final staffId = ref
+          .read(applicationProvider(widget.applicationId))
+          .value
+          ?.assignedStaffId;
+      if (staffId != null) {
+        await ref
+            .read(notificationServiceProvider)
+            .send(
+              userId: staffId,
+              title: 'Documents re-uploaded',
+              body:
+                  'The customer re-uploaded documents for '
+                  '${widget.applicationId}. Please review them.',
+              applicationId: widget.applicationId,
+            );
+      }
       message = 'Sent to our staff for review.';
       color = AppColors.success;
     } catch (_) {
@@ -127,7 +150,25 @@ class _ApplicationTrackingScreenState
           ),
         ProgressTracker(application: app),
         EstimatedCompletionCard(application: app),
+        FinalDocumentCard(application: app),
+        PaymentCard(application: app),
+        FeedbackCard(application: app),
         DraftFormCard(application: app),
+        if (app.status != ApplicationStatus.draft)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppDimensions.spaceMd),
+            child: CustomButton(
+              label: 'Message our staff',
+              icon: Icons.chat_bubble_outline,
+              isOutlined: true,
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      MessageThreadScreen(applicationId: app.applicationId),
+                ),
+              ),
+            ),
+          ),
         ApplicationSummaryCards(application: app),
         DocumentListSection(
           applicationId: app.applicationId,

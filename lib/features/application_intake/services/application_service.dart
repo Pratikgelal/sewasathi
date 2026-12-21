@@ -119,6 +119,7 @@ class ApplicationService {
       'applicationData': <String, dynamic>{},
       'kycSnapshot': kycSnapshot,
       'milestone': 'submitted',
+      'paymentStatus': 'unpaid',
       'preparedForm': <String, dynamic>{},
       'draftFormPath': null,
       'draftFormName': null,
@@ -163,6 +164,7 @@ class ApplicationService {
     required String staffId,
     required ApplicationStatus next,
     String? remarks,
+    Map<String, Object?>? extra,
   }) async {
     final appRef = _apps.doc(applicationId);
     final staffRef = _db
@@ -173,8 +175,14 @@ class ApplicationService {
       await _db.runTransaction<void>((tx) async {
         final appSnap = await tx.get(appRef);
         final data = appSnap.data();
-if (data == null) {
+         if (data == null) {
           throw const ApplicationFailure('Application not found.');
+        }
+
+        if (data['assignedStaffId'] != staffId) {
+          throw const ApplicationFailure(
+            'You are not authorized to access this application.',
+          );
         }
         if (data['assignedStaffId'] != staffId) {
           throw const ApplicationFailure(
@@ -196,6 +204,7 @@ if (data == null) {
           'updatedAt': FieldValue.serverTimestamp(),
           if (remarks != null && remarks.trim().isNotEmpty)
             'staffRemarks': remarks.trim(),
+          ...?extra,
         });
 
         if (current.isActiveWork && !next.isActiveWork && staffSnap.exists) {

@@ -12,6 +12,7 @@ import '../../document_checklist/widgets/instructions_section.dart';
 import '../../application_intake/widgets/apply_now_button.dart';
 import '../../fee_breakdown/widgets/fee_breakdown_card.dart';
 import '../models/service_item.dart';
+import '../widgets/service_comparison_card.dart';
 import '../providers/service_providers.dart';
 
 /// One service: description, document checklist (US-05) and fees (US-06).
@@ -101,6 +102,8 @@ class _Body extends StatelessWidget {
         InstructionsSection(service: service),
         const SizedBox(height: AppDimensions.spaceMd),
         FeeBreakdownCard(service: service),
+        const SizedBox(height: AppDimensions.spaceMd),
+        ServiceComparisonCard(service: service),
         const SizedBox(height: AppDimensions.spaceLg),
       ],
     );
