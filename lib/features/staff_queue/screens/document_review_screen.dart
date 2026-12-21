@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../notifications/providers/notification_providers.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -17,6 +19,7 @@ import '../../document_upload/models/application_document.dart';
 import '../../document_upload/providers/document_providers.dart';
 import '../../document_upload/widgets/verification_badge.dart';
 import '../models/remark_templates.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// US-13: split-screen document review. The document is on one side (top in
 /// portrait, left in landscape) with zoom and rotate; the decision panel is
@@ -96,6 +99,25 @@ class _DocumentReviewScreenState extends ConsumerState<DocumentReviewScreen> {
         );
       }
 
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'document_reviewed',
+            details:
+                '${doc.slotLabel}: ${verified ? 'verified' : 'rejected'}${remark.isEmpty ? '' : ' - $remark'}',
+            applicationId: app.applicationId,
+          );
+      await ref
+          .read(notificationServiceProvider)
+          .send(
+            userId: app.customerId,
+            title: verified ? 'Document verified' : 'Document rejected',
+            body: verified
+                ? '${doc.slotLabel} was verified.'
+                : '${doc.slotLabel} was rejected. $remark',
+            applicationId: app.applicationId,
+            type: 'document',
+          );
       _remark.clear();
       final next = docs
           .where(

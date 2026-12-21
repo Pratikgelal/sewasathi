@@ -83,6 +83,9 @@ class SampleServices {
       importantNotes: _officeNote,
       governmentFee: 5000,
       serviceFee: 500,
+      expressSurcharge: 3000,
+      standardDays: 21,
+      expressDays: 7,
     ),
     ServiceItem(
       serviceId: 'passport_renewal',
@@ -99,6 +102,9 @@ class SampleServices {
       importantNotes: _officeNote,
       governmentFee: 5000,
       serviceFee: 500,
+      expressSurcharge: 3000,
+      standardDays: 21,
+      expressDays: 7,
     ),
     ServiceItem(
       serviceId: 'passport_replacement',
@@ -132,6 +138,9 @@ class SampleServices {
       importantNotes: _officeNote,
       governmentFee: 1000,
       serviceFee: 400,
+      expressSurcharge: 1500,
+      standardDays: 14,
+      expressDays: 5,
     ),
     ServiceItem(
       serviceId: 'license_renewal',
@@ -148,6 +157,9 @@ class SampleServices {
       importantNotes: _officeNote,
       governmentFee: 1500,
       serviceFee: 400,
+      expressSurcharge: 1500,
+      standardDays: 14,
+      expressDays: 5,
     ),
     ServiceItem(
       serviceId: 'license_replacement',
