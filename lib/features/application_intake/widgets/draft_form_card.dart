@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../notifications/providers/notification_providers.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -78,6 +80,21 @@ class _DraftFormCardState extends ConsumerState<DraftFormCard> {
             confirm: confirm,
             remark: remark,
           );
+      final staffId = widget.application.assignedStaffId;
+      if (staffId != null) {
+        await ref
+            .read(notificationServiceProvider)
+            .send(
+              userId: staffId,
+              title: confirm ? 'Form confirmed' : 'Correction requested',
+              body: confirm
+                  ? 'The customer confirmed the draft form for '
+                        '${widget.application.applicationId}.'
+                  : 'Correction requested for '
+                        '${widget.application.applicationId}: $remark',
+              applicationId: widget.application.applicationId,
+            );
+      }
       if (mounted) {
         _snack(
           confirm
