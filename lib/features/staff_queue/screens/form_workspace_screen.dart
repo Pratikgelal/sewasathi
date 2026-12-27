@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../notifications/providers/notification_providers.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -103,6 +105,15 @@ class _FormWorkspaceScreenState extends ConsumerState<FormWorkspaceScreen> {
       await ref
           .read(draftFormServiceProvider)
           .uploadDraft(application: app, file: file);
+      await ref
+          .read(notificationServiceProvider)
+          .send(
+            userId: app.customerId,
+            title: 'Your form is ready to check',
+            body:
+                'Please open ${app.serviceName} and confirm your prepared form.',
+            applicationId: app.applicationId,
+          );
       if (mounted) {
         _snack(
           'Draft form uploaded. The customer can now check it.',
