@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../notifications/widgets/notification_bell.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/routes/app_router.dart';
 import '../../../core/theme/app_dimensions.dart';
@@ -41,7 +42,10 @@ class AdminHomeTab extends ConsumerWidget {
         .length;
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.appName)),
+      appBar: AppBar(
+        title: const Text(AppStrings.appName),
+        actions: const [NotificationBell()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.pagePadding),
         children: [
@@ -139,6 +143,34 @@ class AdminHomeTab extends ConsumerWidget {
             icon: Icons.monitor_heart_outlined,
             isOutlined: true,
             onPressed: () => context.push(AppRoutes.adminWorkload),
+          ),
+          const SizedBox(height: AppDimensions.spaceMd),
+          CustomButton(
+            label: 'Analytics and reports',
+            icon: Icons.insights_outlined,
+            isOutlined: true,
+            onPressed: () => context.push(AppRoutes.adminAnalytics),
+          ),
+          const SizedBox(height: AppDimensions.spaceMd),
+          CustomButton(
+            label: 'Activity log',
+            icon: Icons.history,
+            isOutlined: true,
+            onPressed: () => context.push(AppRoutes.adminAudit),
+          ),
+          const SizedBox(height: AppDimensions.spaceMd),
+          CustomButton(
+            label: 'Promo codes',
+            icon: Icons.local_offer_outlined,
+            isOutlined: true,
+            onPressed: () => context.push(AppRoutes.adminPromos),
+          ),
+          const SizedBox(height: AppDimensions.spaceMd),
+          CustomButton(
+            label: 'Manage services and fees',
+            icon: Icons.edit_note,
+            isOutlined: true,
+            onPressed: () => context.push(AppRoutes.adminCatalog),
           ),
           const SizedBox(height: AppDimensions.spaceMd),
           const SeedServicesButton(),

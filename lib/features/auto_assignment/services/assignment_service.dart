@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../application_intake/models/application_status.dart';
+import '../../../services/notification_service.dart';
 import '../models/staff_workload.dart';
 
 /// US-11: workload-balanced automatic assignment.
@@ -151,6 +152,18 @@ class AssignmentService {
           'assignmentType': 'automatic',
           'previousStaffId': null,
         });
+        tx.set(
+          _db.collection(AppConstants.notificationsCollection).doc(),
+          NotificationService.payload(
+            userId: chosen.staffId,
+            title: 'New application assigned',
+            body:
+                '${appData['serviceName'] ?? 'An application'} '
+                '($applicationId) was assigned to you.',
+            applicationId: applicationId,
+            type: 'assignment',
+          ),
+        );
         tx.update(appRef, {
           'status': ApplicationStatus.assigned.id,
           'assignedStaffId': chosen.staffId,
@@ -204,8 +217,9 @@ class AssignmentService {
       await _db.runTransaction<void>((tx) async {
         final appSnap = await tx.get(appRef);
         final data = appSnap.data();
-        if (data == null){
-          throw const AssignmentFailure('Application not found.');}
+        if (data == null) {
+          throw const AssignmentFailure('Application not found.');
+        }
 
         final status = ApplicationStatus.fromId(data['status'] as String?);
         final oldId = data['assignedStaffId'] as String?;
@@ -251,6 +265,18 @@ class AssignmentService {
           }
         }
 
+        tx.set(
+          _db.collection(AppConstants.notificationsCollection).doc(),
+          NotificationService.payload(
+            userId: newStaffId,
+            title: 'Application assigned to you',
+            body:
+                '${data['serviceName'] ?? 'An application'} '
+                '($applicationId) was assigned to you by the admin.',
+            applicationId: applicationId,
+            type: 'assignment',
+          ),
+        );
         tx.update(appRef, {
           'assignedStaffId': newStaffId,
           'assignedStaffName': newStaff.staffName,

@@ -67,3 +67,8 @@ final serviceByIdProvider = Provider.family<ServiceItem?, String>((ref, id) {
   final list = ref.watch(servicesProvider).value;
   return list?.where((s) => s.serviceId == id).firstOrNull;
 });
+
+/// Admin: all services including inactive ones.
+final adminServicesProvider = StreamProvider.autoDispose<List<ServiceItem>>(
+  (ref) => ref.watch(serviceRepositoryProvider).watchAllServices(),
+);

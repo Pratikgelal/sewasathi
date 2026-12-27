@@ -10,6 +10,12 @@ class AppConstants {
   static const String kycCollection = 'kyc_submissions';
   static const String adminAlertsCollection = 'admin_alerts';
   static const String documentsSubcollection = 'documents';
+  static const String notificationsCollection = 'notifications';
+  static const String paymentsCollection = 'payments';
+  static const String promoCodesCollection = 'promo_codes';
+  static const String feedbackCollection = 'feedback';
+  static const String auditLogsCollection = 'audit_logs';
+  static const String messagesSubcollection = 'messages';
 
   static const String roleCustomer = 'customer';
   static const String roleStaff = 'staff';
