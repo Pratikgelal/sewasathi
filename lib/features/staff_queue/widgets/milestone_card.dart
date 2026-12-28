@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../notifications/providers/notification_providers.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -8,6 +10,7 @@ import '../../../shared/widgets/section_card.dart';
 import '../../application_intake/models/application_item.dart';
 import '../../application_intake/models/milestone.dart';
 import '../../application_intake/providers/application_providers.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// US-22: move the customer's tracker forward with ONE click.
 class MilestoneCard extends ConsumerStatefulWidget {
@@ -35,6 +38,21 @@ class _MilestoneCardState extends ConsumerState<MilestoneCard> {
       await ref
           .read(draftFormServiceProvider)
           .setMilestone(widget.application.applicationId, next);
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'milestone_set',
+            details: '${widget.application.serviceName}: ${next.label}',
+            applicationId: widget.application.applicationId,
+          );
+      await ref
+          .read(notificationServiceProvider)
+          .send(
+            userId: widget.application.customerId,
+            title: 'Progress update',
+            body: '${widget.application.serviceName}: ${next.label}.',
+            applicationId: widget.application.applicationId,
+          );
       message = 'Tracker updated: ${next.label}.';
       color = AppColors.success;
     } catch (_) {
@@ -62,6 +80,8 @@ class _MilestoneCardState extends ConsumerState<MilestoneCard> {
     } else if (next == Milestone.submittedToOffice &&
         app.draftFormStatus != 'confirmed') {
       blocker = 'Wait until the customer confirms the draft form.';
+    } else if (next == Milestone.submittedToOffice && !app.isPaid) {
+      blocker = 'The customer has not paid yet.';
     }
 
     return SectionCard(

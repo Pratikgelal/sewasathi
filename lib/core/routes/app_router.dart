@@ -7,9 +7,16 @@ import '../../features/access_control/providers/access_providers.dart';
 import '../../features/access_control/screens/access_denied_screen.dart';
 import '../../features/admin_dashboard/screens/admin_application_details_screen.dart';
 import '../../features/admin_dashboard/screens/admin_shell.dart';
+import '../../features/admin_dashboard/screens/catalog_admin_screen.dart';
 import '../../features/admin_dashboard/screens/customer_detail_screen.dart';
+import '../../features/admin_dashboard/screens/service_editor_screen.dart';
 import '../../features/admin_dashboard/screens/pending_assignment_screen.dart';
 import '../../features/admin_dashboard/screens/workload_screen.dart';
+import '../../features/analytics/screens/analytics_screen.dart';
+import '../../features/audit/screens/audit_log_screen.dart';
+import '../../features/admin_dashboard/screens/promo_codes_screen.dart';
+import '../../features/payment/screens/payment_screen.dart';
+import '../../features/payment/screens/receipt_screen.dart';
 import '../../features/application_intake/screens/application_form_screen.dart';
 import '../../features/application_intake/screens/application_review_screen.dart';
 import '../../features/application_intake/screens/application_tracking_screen.dart';
@@ -50,6 +57,8 @@ class AppRoutes {
   static String applyDocuments(String id) => '${applyForm(id)}/documents';
   static String applyReview(String id) => '${applyForm(id)}/review';
   static String applyDone(String id) => '${applyForm(id)}/done';
+  static String pay(String id) => '$customerHome/pay/$id';
+  static String receipt(String id) => '$customerHome/receipt/$id';
   static String applicationTracking(String id) =>
       '$customerHome/application/$id';
 
@@ -59,6 +68,11 @@ class AppRoutes {
   // Admin
   static const String adminPending = '/admin/pending';
   static const String adminWorkload = '/admin/workload';
+  static const String adminCatalog = '/admin/catalog';
+  static const String adminAnalytics = '/admin/analytics';
+  static const String adminAudit = '/admin/audit';
+  static const String adminPromos = '/admin/promos';
+  static String adminServiceEdit(String id) => '/admin/catalog/edit/$id';
   static String adminApplication(String id) => '$adminHome/application/$id';
   static String adminCustomer(String uid) => '$adminHome/customer/$uid';
 }
@@ -150,6 +164,18 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             ],
           ),
           GoRoute(
+            path: 'pay/:applicationId',
+            builder: (context, state) => PaymentScreen(
+              applicationId: state.pathParameters['applicationId']!,
+            ),
+          ),
+          GoRoute(
+            path: 'receipt/:applicationId',
+            builder: (context, state) => ReceiptScreen(
+              applicationId: state.pathParameters['applicationId']!,
+            ),
+          ),
+          GoRoute(
             path: 'application/:applicationId',
             builder: (context, state) => ApplicationTrackingScreen(
               applicationId: state.pathParameters['applicationId']!,
@@ -180,6 +206,30 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'pending',
             builder: (context, state) => const PendingAssignmentScreen(),
+          ),
+          GoRoute(
+            path: 'catalog',
+            builder: (context, state) => const CatalogAdminScreen(),
+            routes: [
+              GoRoute(
+                path: 'edit/:serviceId',
+                builder: (context, state) => ServiceEditorScreen(
+                  serviceId: state.pathParameters['serviceId']!,
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'analytics',
+            builder: (context, state) => const AnalyticsScreen(),
+          ),
+          GoRoute(
+            path: 'audit',
+            builder: (context, state) => const AuditLogScreen(),
+          ),
+          GoRoute(
+            path: 'promos',
+            builder: (context, state) => const PromoCodesScreen(),
           ),
           GoRoute(
             path: 'workload',

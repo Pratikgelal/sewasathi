@@ -6,6 +6,7 @@ import '../../../core/theme/app_dimensions.dart';
 import '../../auto_assignment/models/staff_workload.dart';
 import '../../auto_assignment/providers/assignment_providers.dart';
 import '../../authentication/providers/auth_providers.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// Bottom sheet where the admin picks a staff member, then assigns the
 /// application to them (manual assignment and reassignment).
@@ -80,6 +81,13 @@ Future<void> showAssignStaffSheet(
           applicationId: applicationId,
           newStaffId: chosen.staffId,
           adminUid: adminUid,
+        );
+    await ref
+        .read(auditLoggerProvider)
+        .log(
+          action: 'application_assigned',
+          details: 'Assigned to ${chosen.staffName}.',
+          applicationId: applicationId,
         );
     message = 'Assigned to ${chosen.staffName}.';
     color = AppColors.success;

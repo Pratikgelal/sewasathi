@@ -16,6 +16,7 @@ import '../../document_upload/widgets/document_list_section.dart';
 import '../models/application_status.dart';
 import '../providers/application_providers.dart';
 import '../widgets/application_summary_cards.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// Step 3 of applying: check everything, then submit.
 class ApplicationReviewScreen extends ConsumerStatefulWidget {
@@ -46,6 +47,13 @@ class _ApplicationReviewScreenState
       await ref
           .read(assignmentServiceProvider)
           .submitApplication(widget.applicationId);
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'application_submitted',
+            details: 'Application submitted.',
+            applicationId: widget.applicationId,
+          );
       if (mounted) context.go(AppRoutes.applyDone(widget.applicationId));
     } on AssignmentFailure catch (e) {
       if (mounted) _snack(e.message);

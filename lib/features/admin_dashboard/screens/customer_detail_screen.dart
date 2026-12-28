@@ -17,6 +17,7 @@ import '../../kyc/providers/kyc_providers.dart';
 import '../../kyc/widgets/kyc_details_view.dart';
 import '../../kyc/widgets/kyc_status_chip.dart';
 import '../providers/admin_providers.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// Admin: one customer's account and their FULL KYC, with approve / reject.
 class CustomerDetailScreen extends ConsumerStatefulWidget {
@@ -89,6 +90,14 @@ class _CustomerDetailScreenState extends ConsumerState<CustomerDetailScreen> {
             approve: approve,
             remark: remark,
             adminUid: adminUid,
+          );
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'kyc_reviewed',
+            details: approve
+                ? 'KYC approved for ${widget.uid}.'
+                : 'KYC rejected for ${widget.uid}: $remark',
           );
       if (mounted) {
         _snack(approve ? 'KYC approved.' : 'KYC rejected.', error: false);

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../notifications/providers/notification_providers.dart';
+
 import '../../../core/constants/app_colors.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -9,6 +11,7 @@ import '../../application_intake/models/application_item.dart';
 import '../../application_intake/models/application_status.dart';
 import '../../application_intake/providers/application_providers.dart';
 import '../../application_intake/services/application_service.dart';
+import '../../audit/providers/audit_providers.dart';
 
 /// Lets the assigned staff member move the application to the next status.
 class StatusUpdateCard extends ConsumerStatefulWidget {
@@ -81,6 +84,25 @@ class _StatusUpdateCardState extends ConsumerState<StatusUpdateCard> {
             staffId: widget.staffId,
             next: next,
             remarks: _remarks.text,
+          );
+      final note = _remarks.text.trim();
+      await ref
+          .read(auditLoggerProvider)
+          .log(
+            action: 'status_changed',
+            details:
+                '${widget.application.serviceName}: ${widget.application.status.label} -> ${next.label}',
+            applicationId: widget.application.applicationId,
+          );
+      await ref
+          .read(notificationServiceProvider)
+          .send(
+            userId: widget.application.customerId,
+            title: 'Application ${next.label}',
+            body:
+                '${widget.application.serviceName}: status is now '
+                '${next.label}.${note.isEmpty ? '' : ' Note: $note'}',
+            applicationId: widget.application.applicationId,
           );
       _remarks.clear();
       if (mounted) _snack('Status updated to ${next.label}.', error: false);

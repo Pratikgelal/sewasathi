@@ -13,6 +13,8 @@ import '../../authentication/providers/auth_providers.dart';
 import '../../document_upload/models/document_rules.dart';
 import '../../document_upload/providers/document_providers.dart';
 import '../../document_upload/widgets/document_list_section.dart';
+import '../../messaging/screens/message_thread_screen.dart';
+import '../widgets/completion_card.dart';
 import '../widgets/milestone_card.dart';
 import '../widgets/status_update_card.dart';
 import 'document_review_screen.dart';
@@ -103,7 +105,20 @@ class StaffApplicationDetailsScreen extends ConsumerWidget {
                     ),
                 ],
               ),
+              CustomButton(
+                label: 'Customer messages',
+                icon: Icons.chat_bubble_outline,
+                isOutlined: true,
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        MessageThreadScreen(applicationId: app.applicationId),
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppDimensions.spaceMd),
               MilestoneCard(application: app, allDocsVerified: allVerified),
+              CompletionCard(application: app, staffId: uid),
               StatusUpdateCard(
                 key: ValueKey(app.status),
                 application: app,
