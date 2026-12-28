@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../notifications/widgets/notification_bell.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -30,7 +31,10 @@ class CustomerHomeTab extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.appName)),
+      appBar: AppBar(
+        title: const Text(AppStrings.appName),
+        actions: const [NotificationBell()],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.pagePadding),
         children: [
