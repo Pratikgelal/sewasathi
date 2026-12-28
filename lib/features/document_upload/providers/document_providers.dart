@@ -1,4 +1,3 @@
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../authentication/providers/auth_providers.dart';
@@ -7,12 +6,8 @@ import '../services/document_service.dart';
 import '../services/upload_service.dart';
 import '../validators/file_validator.dart';
 
-final firebaseStorageProvider = Provider<FirebaseStorage>(
-  (ref) => FirebaseStorage.instance,
-);
-
 final uploadServiceProvider = Provider<UploadService>(
-  (ref) => UploadService(ref.watch(firebaseStorageProvider)),
+  (ref) => UploadService(ref.watch(firestoreProvider)),
 );
 
 final documentServiceProvider = Provider<DocumentService>(
