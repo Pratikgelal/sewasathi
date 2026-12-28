@@ -175,9 +175,10 @@ class ApplicationService {
       await _db.runTransaction<void>((tx) async {
         final appSnap = await tx.get(appRef);
         final data = appSnap.data();
-        if (data == null) {
+         if (data == null) {
           throw const ApplicationFailure('Application not found.');
         }
+
         if (data['assignedStaffId'] != staffId) {
           throw const ApplicationFailure(
             'This application is not assigned to you.',
