@@ -42,4 +42,15 @@ class AppTextStyles {
     ),
     labelLarge: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
   );
+
+  /// Same sizes as [textTheme], with light text for the dark theme.
+  static TextTheme get darkTextTheme {
+    final t = textTheme.apply(
+      bodyColor: AppColors.darkText,
+      displayColor: AppColors.darkText,
+    );
+    return t.copyWith(
+      bodyMedium: t.bodyMedium?.copyWith(color: AppColors.darkTextSecondary),
+    );
+  }
 }

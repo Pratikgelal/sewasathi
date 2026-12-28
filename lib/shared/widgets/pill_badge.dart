@@ -15,7 +15,14 @@ class PillBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final textColor = Color.lerp(color, Colors.black, 0.3) ?? color;
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final textColor =
+        Color.lerp(
+          color,
+          dark ? Colors.white : Colors.black,
+          dark ? 0.4 : 0.3,
+        ) ??
+        color;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),

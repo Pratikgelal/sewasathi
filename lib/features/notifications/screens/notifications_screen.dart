@@ -94,7 +94,7 @@ class NotificationsScreen extends ConsumerWidget {
               final n = list[index];
               return Card(
                 color: n.read
-                    ? AppColors.surface
+                    ? Theme.of(context).colorScheme.surface
                     : AppColors.secondary.withValues(alpha: 0.10),
                 child: ListTile(
                   contentPadding: const EdgeInsets.all(AppDimensions.spaceMd),

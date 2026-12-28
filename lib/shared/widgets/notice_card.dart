@@ -34,7 +34,7 @@ class NoticeCard extends StatelessWidget {
             child: Text(
               message,
               style: Theme.of(context).textTheme.bodyMedium
-                  ?.copyWith(color: AppColors.textPrimary),
+                  ?.copyWith(color: Theme.of(context).colorScheme.onSurface),
             ),
           ),
         ],

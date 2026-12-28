@@ -68,7 +68,7 @@ class ProgressTracker extends StatelessWidget {
                       '${i + 1}. ${stages[i].label}',
                       style: theme.textTheme.titleMedium?.copyWith(
                         color: i <= reached
-                            ? AppColors.textPrimary
+                            ? Theme.of(context).colorScheme.onSurface
                             : AppColors.textSecondary,
                         fontWeight: i == reached
                             ? FontWeight.w800

@@ -19,4 +19,12 @@ class AppColors {
 
   static const Color border = Color(0xFFCBD5E1);
   static const Color divider = Color(0xFFE2E8F0);
+
+  // Dark theme (US-48)
+  static const Color darkBackground = Color(0xFF0E1726);
+  static const Color darkSurface = Color(0xFF172336);
+  static const Color darkText = Color(0xFFE6EDF7);
+  static const Color darkTextSecondary = Color(0xFF9FB0C7);
+  static const Color darkPrimary = Color(0xFF2F6DB5);
+  static const Color darkBorder = Color(0xFF2B3A52);
 }

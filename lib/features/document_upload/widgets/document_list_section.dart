@@ -79,7 +79,7 @@ class DocumentListSection extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: doc.isRejected
                           ? AppColors.error.withValues(alpha: 0.06)
-                          : AppColors.background,
+                          : Theme.of(context).scaffoldBackgroundColor,
                       borderRadius: BorderRadius.circular(
                         AppDimensions.radiusMd,
                       ),

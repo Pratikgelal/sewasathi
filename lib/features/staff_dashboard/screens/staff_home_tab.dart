@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
+import '../../notifications/widgets/notification_bell.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/routes/app_router.dart';
 import '../../../core/theme/app_dimensions.dart';
@@ -15,6 +16,8 @@ import '../../application_intake/models/application_item.dart';
 import '../../auto_assignment/providers/assignment_providers.dart';
 import '../../staff_queue/providers/queue_providers.dart';
 import '../providers/staff_tab_provider.dart';
+import '../../../core/l10n/app_l10n.dart';
+import '../../settings/providers/settings_providers.dart';
 
 /// Staff dashboard: workload, availability and the most urgent items.
 class StaffHomeTab extends ConsumerWidget {
@@ -55,7 +58,24 @@ class StaffHomeTab extends ConsumerWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text(AppStrings.appName)),
+      appBar: AppBar(
+        title: const Text(AppStrings.appName),
+        actions: [
+          IconButton(
+            tooltip: context.tr('Dark mode'),
+            icon: Icon(
+              ref.watch(settingsProvider).darkMode
+                  ? Icons.light_mode_outlined
+                  : Icons.dark_mode_outlined,
+              size: 28,
+            ),
+            onPressed: () => ref
+                .read(settingsProvider.notifier)
+                .setDarkMode(!ref.read(settingsProvider).darkMode),
+          ),
+          const NotificationBell(),
+        ],
+      ),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.pagePadding),
         children: [
