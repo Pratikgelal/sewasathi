@@ -106,8 +106,9 @@ class _ApplyNowButtonState extends ConsumerState<ApplyNowButton> {
 
       if (mounted) context.push(AppRoutes.applyForm(id));
     } catch (_) {
-      if (mounted){
-        _snack('We could not start the application. Please try again.');}
+      if (mounted) {
+        _snack('We could not start the application. Please try again.');
+      }
     } finally {
       if (mounted) setState(() => _loading = false);
     }

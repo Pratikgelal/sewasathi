@@ -179,7 +179,6 @@ class ApplicationService {
           throw const ApplicationFailure('Application not found.');
         }
         if (data['assignedStaffId'] != staffId) {
-        if (data['assignedStaffId'] != staffId) {
           throw const ApplicationFailure(
             'This application is not assigned to you.',
           );

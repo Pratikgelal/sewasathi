@@ -24,7 +24,7 @@ class KycField {
 class KycDocumentDef {
   const KycDocumentDef({required this.key, required this.label});
 
-  /// Stored in Firestore as `\<key>Path`.
+  /// Stored in Firestore as `<key>Path`.
   final String key;
   final String label;
 }
