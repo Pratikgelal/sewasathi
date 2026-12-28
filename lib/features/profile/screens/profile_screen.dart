@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/constants/app_colors.dart';
 import '../../../core/constants/app_constants.dart';
-import '../../../core/l10n/app_l10n.dart';
 import '../../../core/routes/app_router.dart';
 import '../../../core/theme/app_dimensions.dart';
 import '../../../core/widgets/custom_button.dart';
@@ -13,10 +12,9 @@ import '../../authentication/providers/auth_providers.dart';
 import '../../kyc/models/kyc_submission.dart';
 import '../../kyc/providers/kyc_providers.dart';
 import '../../kyc/widgets/kyc_status_chip.dart';
-import '../../settings/widgets/settings_card.dart';
 
-/// Shows the signed-in user's details, the language setting and a Log out
-/// button. Customers also see their KYC status.
+/// Shows the signed-in user's details and a Log out button.
+/// Customers also see their KYC status.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
 
@@ -31,7 +29,7 @@ class ProfileScreen extends ConsumerWidget {
     final kycStatus = kyc?.status ?? KycStatus.notSubmitted;
 
     return Scaffold(
-      appBar: AppBar(title: Text(context.tr('My profile'))),
+      appBar: AppBar(title: const Text('My profile')),
       body: ListView(
         padding: const EdgeInsets.all(AppDimensions.pagePadding),
         children: [
@@ -55,28 +53,26 @@ class ProfileScreen extends ConsumerWidget {
               children: [
                 _InfoTile(
                   icon: Icons.email_outlined,
-                  label: context.tr('Email'),
+                  label: 'Email',
                   value: profile?.email ?? '',
                 ),
                 const Divider(height: 1),
                 _InfoTile(
                   icon: Icons.phone_outlined,
-                  label: context.tr('Phone'),
+                  label: 'Phone',
                   value: profile?.phoneNumber ?? '',
                 ),
                 const Divider(height: 1),
                 _InfoTile(
                   icon: Icons.verified_user_outlined,
-                  label: context.tr('Email status'),
-                  value: context.tr(
-                    verified ? 'Verified' : 'Not verified yet',
-                  ),
+                  label: 'Email status',
+                  value: verified ? 'Verified' : 'Not verified yet',
                 ),
                 const Divider(height: 1),
                 _InfoTile(
                   icon: Icons.badge_outlined,
-                  label: context.tr('Account type'),
-                  value: context.tr(_capitalize(profile?.role ?? '')),
+                  label: 'Account type',
+                  value: _capitalize(profile?.role ?? ''),
                 ),
               ],
             ),
@@ -93,7 +89,7 @@ class ProfileScreen extends ConsumerWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            context.tr('KYC verification'),
+                            'KYC verification',
                             style: theme.textTheme.titleLarge,
                           ),
                         ),
@@ -102,13 +98,11 @@ class ProfileScreen extends ConsumerWidget {
                     ),
                     const SizedBox(height: AppDimensions.spaceMd),
                     CustomButton(
-                      label: context.tr(
-                        kycStatus == KycStatus.notSubmitted
-                            ? 'Start KYC verification'
-                            : (kycStatus == KycStatus.rejected
-                                  ? 'Fix and resubmit KYC'
-                                  : 'View my KYC'),
-                      ),
+                      label: kycStatus == KycStatus.notSubmitted
+                          ? 'Start KYC verification'
+                          : (kycStatus == KycStatus.rejected
+                                ? 'Fix and resubmit KYC'
+                                : 'View my KYC'),
                       icon: Icons.badge_outlined,
                       isOutlined: true,
                       onPressed: () => context.push(AppRoutes.kyc),
@@ -118,12 +112,9 @@ class ProfileScreen extends ConsumerWidget {
               ),
             ),
           ],
-          const SizedBox(height: AppDimensions.spaceMd),
-          // US-33: the English / Nepali toggle.
-          const SettingsCard(),
           const SizedBox(height: AppDimensions.spaceXl),
           CustomButton(
-            label: context.tr('Log out'),
+            label: 'Log out',
             icon: Icons.logout,
             onPressed: () => ref.read(authServiceProvider).signOut(),
           ),
