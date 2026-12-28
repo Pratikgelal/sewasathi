@@ -31,6 +31,9 @@ class ApplicationItem {
     this.draftFormStatus = 'none',
     this.draftFormRemark = '',
     this.kycSnapshot = const {},
+    this.finalDocumentPath,
+    this.finalDocumentName,
+    this.paymentStatus = 'unpaid',
     this.createdAt,
     this.submittedAt,
     this.updatedAt,
@@ -73,11 +76,22 @@ class ApplicationItem {
   /// Copy of the customer's verified KYC at the time of applying, so
   /// staff can prepare the form without access to the KYC record.
   final Map<String, String> kycSnapshot;
+
+  /// The finished government certificate / confirmation slip (US-30).
+  final String? finalDocumentPath;
+  final String? finalDocumentName;
+
+  /// unpaid | paid (US-23).
+  final String paymentStatus;
   final DateTime? createdAt;
   final DateTime? submittedAt;
   final DateTime? updatedAt;
 
   int get totalFee => governmentFee + serviceFee + additionalCharges;
+
+  bool get isPaid => paymentStatus == 'paid';
+
+  bool get hasFinalDocument => (finalDocumentPath ?? '').isNotEmpty;
 
   bool get hasDraftForm => (draftFormPath ?? '').isNotEmpty;
 
@@ -137,6 +151,9 @@ class ApplicationItem {
       draftFormStatus: map['draftFormStatus'] as String? ?? 'none',
       draftFormRemark: map['draftFormRemark'] as String? ?? '',
       kycSnapshot: _stringMap(map['kycSnapshot']),
+      finalDocumentPath: map['finalDocumentPath'] as String?,
+      finalDocumentName: map['finalDocumentName'] as String?,
+      paymentStatus: map['paymentStatus'] as String? ?? 'unpaid',
       createdAt: _date(map['createdAt']),
       submittedAt: _date(map['submittedAt']),
       updatedAt: _date(map['updatedAt']),

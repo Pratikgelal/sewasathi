@@ -17,6 +17,9 @@ class ServiceItem {
     this.additionalCharges = 0,
     this.isActive = true,
     this.isIllustrative = true,
+    this.expressSurcharge = 0,
+    this.standardDays = 0,
+    this.expressDays = 0,
   });
 
   final String serviceId;
@@ -36,6 +39,14 @@ class ServiceItem {
 
   /// True for sample data that is NOT verified official information.
   final bool isIllustrative;
+
+  /// US-46: optional express service. 0 = no express option.
+  /// ILLUSTRATIVE numbers, not official processing times.
+  final int expressSurcharge;
+  final int standardDays;
+  final int expressDays;
+
+  bool get hasExpress => expressSurcharge > 0 && expressDays > 0;
 
   int get totalFee => governmentFee + serviceFee + additionalCharges;
 
@@ -57,6 +68,9 @@ class ServiceItem {
       additionalCharges: _int(map['additionalCharges']),
       isActive: map['isActive'] as bool? ?? true,
       isIllustrative: map['isIllustrative'] as bool? ?? false,
+      expressSurcharge: _int(map['expressSurcharge']),
+      standardDays: _int(map['standardDays']),
+      expressDays: _int(map['expressDays']),
     );
   }
 
@@ -73,6 +87,9 @@ class ServiceItem {
     'additionalCharges': additionalCharges,
     'isActive': isActive,
     'isIllustrative': isIllustrative,
+    'expressSurcharge': expressSurcharge,
+    'standardDays': standardDays,
+    'expressDays': expressDays,
   };
 
   static List<String> _stringList(Object? value) =>
